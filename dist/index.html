@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan surplus crate pickups across community pantries.">
+  <meta name="theme-color" content="#f5f3e9">
+  <title>Pantry Relay</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to planner</a>
+  <header class="header">
+    <div class="contain masthead">
+      <div class="brand"><img src="./icon.svg" width="37" height="37" alt=""> Pantry Relay</div>
+      <div class="header-actions">
+        <button id="load" class="button secondary" type="button">Import scenario</button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+        <button id="reset" class="button secondary" type="button">Reset example</button>
+      </div>
+    </div>
+  </header>
+  <main class="contain" id="main">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">Community pantry dispatch</p>
+        <h1 id="title">Get surplus to the shelf.</h1>
+        <p class="lead">Match available crates to pantry demand before pickup windows close.</p>
+      </div>
+      <div class="scenario"><span id="scenario-type">Synthetic example</span><strong id="scenario-name">Bayside Saturday pickups</strong></div>
+    </section>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <div class="layout">
+      <section class="card inputs" aria-labelledby="inputs-title">
+        <header class="section-head">
+          <h2 id="inputs-title">Scenario</h2>
+          <button id="save" class="text-button" type="button">Save JSON</button>
+        </header>
+        <div class="tabs" aria-label="Scenario sections">
+          <button type="button" data-tab="donors" aria-pressed="true" aria-controls="editor">Donors</button>
+          <button type="button" data-tab="sites" aria-pressed="false" aria-controls="editor">Pantries</button>
+          <button type="button" data-tab="routes" aria-pressed="false" aria-controls="editor">Routes</button>
+        </div>
+        <div id="editor"></div>
+      </section>
+      <section class="results" aria-labelledby="results-title">
+        <div id="metrics" class="metrics" aria-live="polite" aria-atomic="true"></div>
+        <section class="card route-plan">
+          <header class="section-head">
+            <div><h2 id="results-title">Dispatch plan</h2><p id="plan-description" class="subtle">Pickup and estimated arrival · local time</p></div>
+            <button id="export" class="button primary" type="button">Download CSV</button>
+          </header>
+          <div id="manifest"></div>
+        </section>
+        <section class="card demand">
+          <header class="section-head"><h2>Pantry coverage</h2><span class="subtle">Crates planned / requested</span></header>
+          <div id="coverage"></div>
+        </section>
+      </section>
+    </div>
+    <details class="method">
+      <summary>How this plan works</summary>
+      <p>Pantry Relay maximizes whole crates delivered, then minimizes estimated travel minutes weighted by crates. The comparison processes donors in list order and sends each donor’s crates to its nearest available pantry first.</p>
+      <p>Each enabled route represents independent carrying capacity. Estimated arrival is ready time plus transit time. All times refer to the same day. Confirm timing and volunteer availability before dispatch.</p>
+    </details>
+  </main>
+</body>
+</html>
